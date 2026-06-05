@@ -1,4 +1,3 @@
--- CreateTable
 CREATE TABLE "clientes" (
     "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     "nombre_completo" TEXT NOT NULL,

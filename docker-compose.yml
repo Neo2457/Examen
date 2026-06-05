@@ -5,6 +5,7 @@ services:
     environment:
       DATABASE_URL: "file:/app/data/dev.db"
       PORT: "3000"
+      JWT_SECRET: "cambia_esto_por_un_secreto_seguro"
     volumes:
       - backend-data:/app/data
     ports:

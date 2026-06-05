@@ -2,6 +2,11 @@ import type { Cliente, ClienteFormData } from '../types/cliente';
 
 const BASE_URL = '/api/clientes';
 
+function getAuthHeaders(): Record<string, string> {
+  const token = localStorage.getItem('jwt_token');
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
 export class ApiError extends Error {
   public readonly errores?: { campo: string; mensaje: string }[];
 
@@ -42,13 +47,13 @@ async function pedir<T>(url: string, opciones?: RequestInit): Promise<T> {
 
 export const clientesApi = {
   listar(): Promise<Cliente[]> {
-    return pedir<Cliente[]>(BASE_URL);
+    return pedir<Cliente[]>(BASE_URL, { headers: getAuthHeaders() });
   },
 
   crear(data: ClienteFormData): Promise<Cliente> {
     return pedir<Cliente>(BASE_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
       body: JSON.stringify(data),
     });
   },
@@ -56,12 +61,15 @@ export const clientesApi = {
   actualizar(id: number, data: ClienteFormData): Promise<Cliente> {
     return pedir<Cliente>(`${BASE_URL}/${id}`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
       body: JSON.stringify(data),
     });
   },
 
   eliminar(id: number): Promise<void> {
-    return pedir<void>(`${BASE_URL}/${id}`, { method: 'DELETE' });
+    return pedir<void>(`${BASE_URL}/${id}`, {
+      method: 'DELETE',
+      headers: getAuthHeaders(),
+    });
   },
 };

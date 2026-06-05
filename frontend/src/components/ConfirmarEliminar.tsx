@@ -24,6 +24,7 @@ export function ConfirmarEliminar({
       await onConfirmar();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Error al eliminar');
+    } finally {
       setEliminando(false);
     }
   };
